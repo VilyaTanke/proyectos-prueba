@@ -3,7 +3,7 @@ import { useEnterAnimation } from '../hooks/useAnimation'
 import FlipCard from './3DEffects/FlipCard'
 import './AnimationGallery.css'
 
-function AnimationGallery() {
+function AnimationGallery({ onAnimationSelect, selectedAnimation }) {
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('all')
   const galleryRef = useEnterAnimation('slide', 100)
@@ -62,7 +62,10 @@ function AnimationGallery() {
           <FlipCard
             key={anim.id}
             frontContent={
-              <div className="anim-card" data-animation={anim.id}>
+              <div 
+                className={`anim-card ${selectedAnimation === anim.id ? 'selected' : ''}`} 
+                data-animation={anim.id}
+              >
                 <div className="anim-icon">{anim.icon}</div>
                 <div className="anim-name">{anim.name}</div>
                 <div className="anim-desc">{anim.desc}</div>
@@ -73,7 +76,15 @@ function AnimationGallery() {
                 <div className="anim-icon">{anim.icon}</div>
                 <div className="anim-name">{anim.name}</div>
                 <p className="anim-info">Categoría: {anim.category}</p>
-                <button className="anim-play-btn">▶️ Reproducir</button>
+                <button 
+                  className="anim-play-btn"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    onAnimationSelect && onAnimationSelect(anim.id)
+                  }}
+                >
+                  ▶️ Reproducir
+                </button>
               </div>
             }
             className="anim-card-flip"
