@@ -1,0 +1,22 @@
+{
+  "name": "logo-animation-studio",
+  "version": "2.0.0",
+  "description": "Aplicación web profesional para creación y animación de logos",
+  "main": "index.html",
+  "scripts": {
+    "start": "python start_local_server.py",
+    "dev": "python start_local_server.py"
+  },
+  "dependencies": {
+    "animejs": "^4.2.2"
+  },
+  "keywords": [
+    "animation",
+    "logo",
+    "canvas",
+    "svg",
+    "web-app"
+  ],
+  "author": "",
+  "license": "MIT"
+}

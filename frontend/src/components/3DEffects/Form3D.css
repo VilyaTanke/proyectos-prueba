@@ -1,0 +1,126 @@
+/**
+ * Estilos para formulario 3D
+ * Basado en: https://aulab.es/noticia/149/10-increibles-efectos-css-3d
+ */
+
+.form-3d {
+  perspective: 1000px;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.form-3d-group {
+  position: relative;
+  margin-bottom: 25px;
+  transform-style: preserve-3d;
+  animation: formEnter 0.6s ease-out forwards;
+  animation-delay: var(--delay, 0s);
+  opacity: 0;
+}
+
+@keyframes formEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) rotateX(-10deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+  }
+}
+
+.form-3d-group.focused {
+  transform: translateZ(10px);
+}
+
+.form-3d-label {
+  display: block;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.form-3d-input-wrapper {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.form-3d-input {
+  width: 100%;
+  padding: 15px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.3s ease;
+  transform: translateZ(5px);
+  position: relative;
+  z-index: 2;
+}
+
+.form-3d-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.form-3d-input:focus {
+  background: rgba(0, 212, 255, 0.2);
+  border-color: rgba(0, 212, 255, 0.5);
+  box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+  transform: translateZ(15px);
+}
+
+.form-3d-input-shadow {
+  position: absolute;
+  bottom: -5px;
+  left: 5px;
+  right: -5px;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.3);
+  transform: rotateX(90deg) translateZ(-5px);
+  transform-origin: top;
+  border-radius: 0 0 8px 8px;
+  filter: blur(5px);
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+.form-3d-group.focused .form-3d-input-shadow {
+  height: 15px;
+  background: rgba(0, 212, 255, 0.2);
+}
+
+.form-3d-submit {
+  width: 100%;
+  padding: 15px 30px;
+  background: rgba(0, 212, 255, 0.3);
+  border: 2px solid rgba(0, 212, 255, 0.5);
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  transform-style: preserve-3d;
+  position: relative;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.form-3d-submit:hover {
+  background: rgba(0, 212, 255, 0.4);
+  border-color: rgba(0, 212, 255, 0.6);
+  transform: translateY(-3px) translateZ(10px);
+  box-shadow: 0 8px 25px rgba(0, 212, 255, 0.4);
+}
+
+.form-3d-submit:active {
+  transform: translateY(0) translateZ(5px);
+}
+

@@ -1,0 +1,310 @@
+/**
+ * Estilos para galería Meshy.ai
+ */
+
+.meshy-gallery {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.meshy-gallery-header {
+    margin-bottom: 20px;
+}
+
+.meshy-gallery-header h3 {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.meshy-description {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+}
+
+/* Generador */
+.meshy-generator {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.meshy-generator-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.meshy-tab {
+    flex: 1;
+    padding: 10px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.meshy-tab:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.meshy-tab.active {
+    background: rgba(138, 43, 226, 0.3);
+    border-color: rgba(138, 43, 226, 0.5);
+    box-shadow: 0 4px 15px rgba(138, 43, 226, 0.3);
+}
+
+.meshy-generator-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.meshy-text-input,
+.meshy-image-input {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.meshy-text-input label,
+.meshy-image-input label {
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.meshy-text-input textarea,
+.meshy-image-input textarea {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.meshy-text-input textarea::placeholder,
+.meshy-image-input textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.meshy-image-input input[type="file"] {
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+.meshy-image-preview {
+    width: 100%;
+    max-height: 200px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.meshy-image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.meshy-generate-btn {
+    padding: 15px 30px;
+    background: linear-gradient(135deg, rgba(138, 43, 226, 0.8), rgba(75, 0, 130, 0.8));
+    border: 1px solid rgba(138, 43, 226, 0.5);
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.meshy-generate-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, rgba(138, 43, 226, 1), rgba(75, 0, 130, 1));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(138, 43, 226, 0.4);
+}
+
+.meshy-generate-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Lista de modelos */
+.meshy-models-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.meshy-model-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.meshy-model-card:hover {
+    background: rgba(138, 43, 226, 0.1);
+    border-color: rgba(138, 43, 226, 0.3);
+    transform: translateY(-5px);
+}
+
+.meshy-model-card.active {
+    background: rgba(138, 43, 226, 0.2);
+    border-color: rgba(138, 43, 226, 0.5);
+}
+
+.meshy-model-preview {
+    width: 100%;
+    height: 150px;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.meshy-model-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.meshy-placeholder {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 48px;
+    font-weight: bold;
+}
+
+.meshy-model-info {
+    padding: 15px;
+}
+
+.meshy-model-info h4 {
+    color: white;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.meshy-model-info p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+    margin: 0 0 8px 0;
+}
+
+.meshy-type {
+    display: inline-block;
+    padding: 4px 8px;
+    background: rgba(138, 43, 226, 0.2);
+    border: 1px solid rgba(138, 43, 226, 0.3);
+    border-radius: 4px;
+    color: #8a2be2;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Viewer */
+.meshy-viewer {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.meshy-viewer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.meshy-viewer-header h4 {
+    color: white;
+    font-size: 18px;
+    margin: 0;
+}
+
+.meshy-close-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.meshy-close-btn:hover {
+    background: rgba(255, 0, 0, 0.3);
+    border-color: rgba(255, 0, 0, 0.5);
+}
+
+.meshy-viewer-content {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.meshy-viewer-content canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
+
+.meshy-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+}
+
+.meshy-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-top-color: #8a2be2;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 15px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+

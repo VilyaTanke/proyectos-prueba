@@ -1,0 +1,111 @@
+/**
+ * Estilos para grid isométrico 3D
+ * Basado en: https://codemyui.com/3d-responsive-isometric-grid-ecommerce-layout/
+ */
+
+.isometric-container {
+  perspective: 1200px;
+  perspective-origin: center center;
+  width: 100%;
+  padding: 40px 20px;
+}
+
+.isometric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  transform-style: preserve-3d;
+}
+
+.isometric-item {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+  animation: isometricEnter 0.6s ease-out forwards;
+  animation-delay: var(--delay, 0s);
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+@keyframes isometricEnter {
+  from {
+    opacity: 0;
+    transform: translateY(50px) rotateX(-20deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+  }
+}
+
+.isometric-item:hover {
+  transform: translateY(-10px) rotateX(5deg);
+}
+
+.isometric-item-content {
+  position: relative;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 30px 20px;
+  transform: translateZ(20px);
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.isometric-item:hover .isometric-item-content {
+  background: rgba(0, 212, 255, 0.2);
+  border-color: rgba(0, 212, 255, 0.4);
+  box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+}
+
+.isometric-icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.isometric-title {
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.isometric-description {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.isometric-item-shadow {
+  position: absolute;
+  bottom: -10px;
+  left: 10px;
+  right: -10px;
+  height: 20px;
+  background: rgba(0, 0, 0, 0.3);
+  transform: rotateX(90deg) translateZ(-20px);
+  transform-origin: top;
+  border-radius: 0 0 10px 10px;
+  filter: blur(10px);
+  z-index: 1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .isometric-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+  }
+  
+  .isometric-item-content {
+    padding: 20px 15px;
+  }
+  
+  .isometric-icon {
+    font-size: 36px;
+  }
+}
+

@@ -1,0 +1,30 @@
+/**
+ * Estilos para sombreado 3D con box-shadows
+ * Basado en: https://tympanus.net/Tutorials/3DShadingWithBoxShadows/
+ */
+
+.shading-3d-container {
+  position: relative;
+  perspective: 1000px;
+  width: 100%;
+  height: 100%;
+}
+
+.shading-3d-content {
+  position: relative;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+  box-shadow: 
+    var(--shadow-x, 0) var(--shadow-y, 0) var(--shadow-blur, 10px) var(--shadow-spread, 0) rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+.shading-3d-container:hover .shading-3d-content {
+  transform: translateZ(10px) rotateX(calc(var(--shadow-y, 0) * 2deg)) rotateY(calc(var(--shadow-x, 0) * 2deg));
+}
+
