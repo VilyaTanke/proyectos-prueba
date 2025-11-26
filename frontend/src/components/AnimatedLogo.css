@@ -1,0 +1,110 @@
+.animated-logo-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.animated-logo-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+  will-change: transform, opacity, filter;
+}
+
+.animated-logo-svg {
+  max-width: 100%;
+  max-height: 100%;
+  position: relative;
+  z-index: 2;
+  will-change: transform, opacity, filter;
+}
+
+.animated-logo-svg svg {
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+.animated-logo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 16px;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Capas de efecto */
+.glow-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  will-change: transform, opacity;
+}
+
+.fade-layer {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  will-change: transform, opacity;
+}
+
+.outline-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  will-change: filter, clip-path;
+}
+
+.outline-svg-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+  will-change: transform, opacity;
+}
+
+.outline-svg-layer path {
+  will-change: stroke-dashoffset, stroke-width, opacity;
+  transition: stroke-dashoffset 0.3s ease;
+}
+
+.outline-glow-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, opacity;
+}
+
+.pulse-layer {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  will-change: transform, opacity;
+}
+

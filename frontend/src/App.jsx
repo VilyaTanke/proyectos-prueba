@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import Header from './components/Header'
 import MainLayout from './components/MainLayout'
+import LogoWorkspace from './components/LogoWorkspace'
 import PropertiesPanel from './components/PropertiesPanel'
 import Engines3DView from './components/Engines3DView'
 import './App.css'
@@ -31,10 +32,11 @@ function App() {
       />
       <div className="app-body">
         {currentView === 'animations' ? (
-          <>
-            <MainLayout loadedImage={loadedImage} loadedImageUrl={loadedImageUrl} />
-            <PropertiesPanel />
-          </>
+          <LogoWorkspace 
+            loadedImage={loadedImage} 
+            loadedImageUrl={loadedImageUrl}
+            onImageLoad={handleImageLoad}
+          />
         ) : (
           <Engines3DView />
         )}

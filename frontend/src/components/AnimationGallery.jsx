@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react'
 import { useEnterAnimation } from '../hooks/useAnimation'
+import { allAnimations, getCategories } from '../utils/animationLibrary'
 import FlipCard from './3DEffects/FlipCard'
 import './AnimationGallery.css'
 
@@ -8,16 +9,22 @@ function AnimationGallery({ onAnimationSelect, selectedAnimation }) {
   const [selectedCategory, setSelectedCategory] = useState('all')
   const galleryRef = useEnterAnimation('slide', 100)
 
-  const animations = useMemo(() => [
-    { id: 'flip', name: 'VideoBolt Flip', icon: '🔄', category: '3d', desc: 'Volteo 3D con brillos' },
-    { id: 'reveal', name: 'Reveal', icon: '✨', category: 'entrada', desc: 'Revelación progresiva' },
-    { id: 'rotate', name: 'Rotate', icon: '🔄', category: '3d', desc: 'Rotación continua' },
-    { id: 'pulse', name: 'Pulse', icon: '💓', category: 'efecto', desc: 'Pulso rítmico' },
-    { id: 'wave', name: 'Wave', icon: '🌊', category: 'efecto', desc: 'Onda suave' },
-    { id: 'bounce', name: 'Bounce', icon: '⚡', category: 'entrada', desc: 'Rebote elástico' },
-  ], [])
+  // Convertir todas las animaciones a formato de galería
+  const animations = useMemo(() => {
+    return Object.entries(allAnimations).map(([id, anim]) => ({
+      id,
+      name: anim.name,
+      icon: anim.icon,
+      category: anim.category,
+      desc: anim.desc || `${anim.name} animation`,
+      premium: anim.category === 'premium' || anim.category === '3d'
+    }))
+  }, [])
 
-  const categories = useMemo(() => ['all', '3d', 'entrada', 'efecto'], [])
+  const categories = useMemo(() => {
+    const cats = getCategories()
+    return ['all', ...cats]
+  }, [])
 
   const filteredAnimations = useMemo(() => {
     return animations.filter(anim => {
@@ -63,9 +70,10 @@ function AnimationGallery({ onAnimationSelect, selectedAnimation }) {
             key={anim.id}
             frontContent={
               <div 
-                className={`anim-card ${selectedAnimation === anim.id ? 'selected' : ''}`} 
+                className={`anim-card ${selectedAnimation === anim.id ? 'selected' : ''} ${anim.premium ? 'premium' : ''}`} 
                 data-animation={anim.id}
               >
+                {anim.premium && <span className="premium-badge">⭐ Premium</span>}
                 <div className="anim-icon">{anim.icon}</div>
                 <div className="anim-name">{anim.name}</div>
                 <div className="anim-desc">{anim.desc}</div>

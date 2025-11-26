@@ -1,11 +1,20 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Logo Animation Studio - Aplicación Web Profesional</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="src/css/main.css">
+    <link rel="stylesheet" href="src/css/components.css">
+    <link rel="stylesheet" href="src/css/animations.css">
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <!-- html2canvas & CCapture for export -->
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script src="https://cdn.rawgit.com/spite/ccapture.js/master/build/CCapture.all.min.js"></script>
 </head>
+
 <body>
     <!-- Barra de herramientas superior -->
     <header class="app-header">
@@ -18,542 +27,227 @@
                     <span class="tool-icon">📁</span>
                     <span class="tool-text">Cargar Imagen</span>
                 </button>
-                <button id="exportVideoBtn" class="tool-btn" title="Exportar Video">
+                <button id="exportBtn" class="tool-btn" title="Exportar">
                     <span class="tool-icon">🎥</span>
-                    <span class="tool-text">Exportar Video</span>
+                    <span class="tool-text">Exportar</span>
                 </button>
-                <button id="exportGifBtn" class="tool-btn" title="Exportar GIF">
-                    <span class="tool-icon">🖼️</span>
-                    <span class="tool-text">Exportar GIF</span>
-                </button>
-                <button id="saveProjectBtn" class="tool-btn" title="Guardar Proyecto">
-                    <span class="tool-icon">💾</span>
-                    <span class="tool-text">Guardar</span>
-                </button>
-                <button id="loadProjectBtn" class="tool-btn" title="Cargar Proyecto">
-                    <span class="tool-icon">📂</span>
-                    <span class="tool-text">Cargar</span>
-                </button>
-                <button id="createTextLogoBtn" class="tool-btn" title="Crear Logo desde Texto">
+                <button id="textLogoBtn" class="tool-btn" title="Crear Logo desde Texto">
                     <span class="tool-icon">✏️</span>
                     <span class="tool-text">Crear Logo</span>
-                </button>
-                <button id="recognizeCharactersBtn" class="tool-btn" title="Reconocer Caracteres del Logo">
-                    <span class="tool-icon">🔍</span>
-                    <span class="tool-text">Reconocer</span>
                 </button>
             </div>
         </div>
     </header>
-    
+
     <div class="main-layout">
         <!-- Sidebar con galería de animaciones -->
         <aside class="sidebar">
             <div class="animation-selector">
-            <h3 class="selector-title">Galería de Animaciones</h3>
-            
-            <!-- Barra de búsqueda y filtros -->
-            <div class="gallery-controls">
-                <div class="search-box">
-                    <input type="text" id="searchInput" placeholder="🔍 Buscar animación..." class="search-input">
-                </div>
-                <div class="category-filters">
-                    <button class="category-btn active" data-category="all">Todas</button>
-                    <button class="category-btn" data-category="3d">3D</button>
-                    <button class="category-btn" data-category="entrada">Entrada</button>
-                    <button class="category-btn" data-category="efectos">Efectos</button>
-                    <button class="category-btn" data-category="movimiento">Movimiento</button>
-                </div>
-            </div>
-            
-            <div class="selector-modes">
-                <button id="singleModeBtn" class="mode-btn active" data-mode="single">Modo Simple</button>
-                <button id="mixModeBtn" class="mode-btn" data-mode="mix">Modo Mezcla</button>
-            </div>
-            
-            <!-- Galería de animaciones en cuadrícula -->
-            <div class="animation-gallery" id="animationGallery">
-                <div class="anim-card active" data-animation="flip" data-category="3d" data-tags="videoBolt flip 3d volteo">
-                    <div class="anim-icon">🎬</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">VideoBolt Flip</div>
-                        <div class="anim-desc">Cámara 3D + Delineado</div>
+                <h3 class="selector-title">Galería de Animaciones</h3>
+
+                <!-- Barra de búsqueda y filtros -->
+                <div class="gallery-controls">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="🔍 Buscar animación..." class="search-input">
+                    </div>
+                    <div class="category-filters">
+                        <button class="category-btn active" data-category="all">Todas</button>
+                        <button class="category-btn" data-category="3d">3D</button>
+                        <button class="category-btn" data-category="entrada">Entrada</button>
+                        <button class="category-btn" data-category="efectos">Efectos</button>
+                        <button class="category-btn" data-category="movimiento">Movimiento</button>
                     </div>
                 </div>
-                <div class="anim-card" data-animation="reveal" data-category="entrada" data-tags="reveal aparición blur">
-                    <div class="anim-icon">✨</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Reveal</div>
-                        <div class="anim-desc">Aparición con blur progresivo</div>
-                    </div>
+
+                <div class="selector-modes">
+                    <button id="simpleModeBtn" class="mode-btn active" data-mode="single">Modo Simple</button>
+                    <button id="mixModeBtn" class="mode-btn" data-mode="mix">Modo Mezcla</button>
                 </div>
-                <div class="anim-card" data-animation="rotate" data-category="3d" data-tags="rotate rotación giro">
-                    <div class="anim-icon">🔄</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Rotate</div>
-                        <div class="anim-desc">Rotación 360° con escala</div>
+
+                <!-- Galería de animaciones en cuadrícula -->
+                <div class="animation-gallery" id="animationGallery">
+                    <div class="anim-card active" data-animation="flip" data-category="3d"
+                        data-tags="videoBolt flip 3d volteo">
+                        <div class="anim-icon">🎬</div>
+                        <div class="anim-card-content">
+                            <div class="anim-name">VideoBolt Flip</div>
+                            <div class="anim-desc">Cámara 3D + Delineado</div>
+                        </div>
                     </div>
-                </div>
-                <div class="anim-card" data-animation="pulse" data-category="efectos" data-tags="pulse pulsación latido">
-                    <div class="anim-icon">💓</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Pulse</div>
-                        <div class="anim-desc">Pulsación continua</div>
+                    <div class="anim-card" data-animation="reveal" data-category="entrada"
+                        data-tags="reveal aparición blur">
+                        <div class="anim-icon">✨</div>
+                        <div class="anim-card-content">
+                            <div class="anim-name">Reveal</div>
+                            <div class="anim-desc">Aparición con blur progresivo</div>
+                        </div>
                     </div>
-                </div>
-                <div class="anim-card" data-animation="wave" data-category="movimiento" data-tags="wave onda movimiento">
-                    <div class="anim-icon">🌊</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Wave</div>
-                        <div class="anim-desc">Movimiento ondulante</div>
+                    <div class="anim-card" data-animation="rotate" data-category="3d" data-tags="rotate rotación giro">
+                        <div class="anim-icon">🔄</div>
+                        <div class="anim-card-content">
+                            <div class="anim-name">Rotate</div>
+                            <div class="anim-desc">Rotación 360° con escala</div>
+                        </div>
                     </div>
+                    <!-- Más tarjetas de animación... -->
                 </div>
-                <div class="anim-card" data-animation="bounce" data-category="movimiento" data-tags="bounce rebote salto">
-                    <div class="anim-icon">⚡</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Bounce</div>
-                        <div class="anim-desc">Rebote vertical</div>
-                    </div>
+
+                <div id="mixControls" class="mix-controls" style="display: none;">
+                    <button id="mixPlayBtn" class="btn mix-btn">Mezclar Animaciones Seleccionadas</button>
+                    <p class="mix-info">Selecciona múltiples animaciones y haz clic en "Mezclar" para combinarlas</p>
                 </div>
-                <div class="anim-card" data-animation="zoom" data-category="entrada" data-tags="zoom acercamiento escala">
-                    <div class="anim-icon">🔍</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Zoom</div>
-                        <div class="anim-desc">Acercamiento desde cero</div>
-                    </div>
-                </div>
-                <div class="anim-card" data-animation="glow" data-category="efectos" data-tags="glow brillo resplandor">
-                    <div class="anim-icon">💫</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Glow</div>
-                        <div class="anim-desc">Brillo pulsante</div>
-                    </div>
-                </div>
-                <div class="anim-card" data-animation="slide" data-category="entrada" data-tags="slide deslizamiento entrada">
-                    <div class="anim-icon">➡️</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Slide In</div>
-                        <div class="anim-desc">Entrada desde esquina</div>
-                    </div>
-                </div>
-                <div class="anim-card" data-animation="spiral" data-category="3d" data-tags="spiral espiral rotación">
-                    <div class="anim-icon">🌀</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Spiral</div>
-                        <div class="anim-desc">Rotación en espiral</div>
-                    </div>
-                </div>
-                <div class="anim-card" data-animation="split" data-category="entrada" data-tags="split división reveal">
-                    <div class="anim-icon">✂️</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Split Reveal</div>
-                        <div class="anim-desc">División y revelación</div>
-                    </div>
-                </div>
-                <div class="anim-card" data-animation="elastic" data-category="efectos" data-tags="elastic elástico rebote">
-                    <div class="anim-icon">🎯</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Elastic</div>
-                        <div class="anim-desc">Efecto elástico</div>
-                    </div>
-                </div>
-                <div class="anim-card" data-animation="fade" data-category="entrada" data-tags="fade desvanecimiento escala">
-                    <div class="anim-icon">🌅</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Fade Scale</div>
-                        <div class="anim-desc">Fade con escala</div>
-                    </div>
-                </div>
-                <div class="anim-card" data-animation="morph" data-category="3d" data-tags="morph transformación 3d">
-                    <div class="anim-icon">🔮</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Morph</div>
-                        <div class="anim-desc">Transformación 3D</div>
-                    </div>
-                </div>
-                <div class="anim-card" data-animation="glitch" data-category="efectos" data-tags="glitch error digital">
-                    <div class="anim-icon">⚡</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Glitch</div>
-                        <div class="anim-desc">Efecto glitch digital</div>
-                    </div>
-                </div>
-                <div class="anim-card" data-animation="matrix" data-category="efectos" data-tags="matrix brillo contraste">
-                    <div class="anim-icon">💻</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Matrix</div>
-                        <div class="anim-desc">Efecto estilo Matrix</div>
-                    </div>
-                </div>
-                <div class="anim-card" data-animation="stagger" data-category="efectos" data-tags="stagger escalonado anime">
-                    <div class="anim-icon">🎯</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Stagger</div>
-                        <div class="anim-desc">Animación escalonada</div>
-                    </div>
-                </div>
-                <div class="anim-card" data-animation="timeline" data-category="3d" data-tags="timeline secuencia anime">
-                    <div class="anim-icon">⏱️</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Timeline</div>
-                        <div class="anim-desc">Secuencia de animaciones</div>
-                    </div>
-                </div>
-                <div class="anim-card" data-animation="spring" data-category="efectos" data-tags="spring elástico anime">
-                    <div class="anim-icon">🌿</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Spring</div>
-                        <div class="anim-desc">Efecto elástico avanzado</div>
-                    </div>
-                </div>
-                <div class="anim-card" data-animation="orbit" data-category="3d" data-tags="orbit órbita rotación">
-                    <div class="anim-icon">🌍</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Orbit</div>
-                        <div class="anim-desc">Rotación orbital 3D</div>
-                    </div>
-                </div>
-                <div class="anim-card" data-animation="shuffle" data-category="efectos" data-tags="shuffle mezcla anime">
-                    <div class="anim-icon">🔀</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Shuffle</div>
-                        <div class="anim-desc">Mezcla y reorganización</div>
-                    </div>
-                </div>
-                <div class="anim-card" data-animation="ripple" data-category="efectos" data-tags="ripple onda anime">
-                    <div class="anim-icon">💧</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Ripple</div>
-                        <div class="anim-desc">Efecto de ondas</div>
-                    </div>
-                </div>
-                <div class="anim-card" data-animation="particles" data-category="efectos" data-tags="particles partículas anime">
-                    <div class="anim-icon">✨</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Particles</div>
-                        <div class="anim-desc">Efecto de partículas</div>
-                    </div>
-                </div>
-                <div class="anim-card" data-animation="flipX" data-category="3d" data-tags="flip volteo anime">
-                    <div class="anim-icon">🔄</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Flip X</div>
-                        <div class="anim-desc">Volteo horizontal</div>
-                    </div>
-                </div>
-                <div class="anim-card" data-animation="flipY" data-category="3d" data-tags="flip volteo anime">
-                    <div class="anim-icon">🔄</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Flip Y</div>
-                        <div class="anim-desc">Volteo vertical</div>
-                    </div>
-                </div>
-                <div class="anim-card" data-animation="scaleIn" data-category="entrada" data-tags="scale escala anime">
-                    <div class="anim-icon">📏</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Scale In</div>
-                        <div class="anim-desc">Escala desde centro</div>
-                    </div>
-                </div>
-                <div class="anim-card" data-animation="rotate3D" data-category="3d" data-tags="rotate 3d anime">
-                    <div class="anim-icon">🎪</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Rotate 3D</div>
-                        <div class="anim-desc">Rotación 3D avanzada</div>
-                    </div>
-                </div>
-                <div class="anim-card" data-animation="particleForm" data-category="entrada" data-tags="particle form partículas formación">
-                    <div class="anim-icon">🌟</div>
-                    <div class="anim-card-content">
-                        <div class="anim-name">Particle Form</div>
-                        <div class="anim-desc">Formación desde partículas</div>
-                    </div>
-                </div>
-            </div>
-            
-            <div id="mixControls" class="mix-controls" style="display: none;">
-                <button id="mixBtn" class="btn mix-btn">Mezclar Animaciones Seleccionadas</button>
-                <p class="mix-info">Selecciona múltiples animaciones y haz clic en "Mezclar" para combinarlas</p>
-            </div>
             </div>
         </aside>
-        
+
         <!-- Área principal con logo centrado -->
         <main class="main-content">
             <div class="logo-section">
                 <div class="scene-3d" id="scene3D">
                     <div class="logo-container" id="logoContainer">
-                        <!-- Logo SVG cargado dinámicamente desde Kedar.svg -->
                         <div id="svgContainer" class="svg-container">
                             <!-- El SVG se cargará aquí dinámicamente -->
-                            <object id="svgObject" data="Kedar.svg" type="image/svg+xml" style="display: none;">
-                                <!-- Fallback si el objeto no carga -->
-                            </object>
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="controls">
                     <button id="playBtn" class="btn">▶️ Reproducir Animación</button>
                     <button id="resetBtn" class="btn">🔄 Reiniciar</button>
                 </div>
             </div>
         </main>
-        
+
         <!-- Panel de control de propiedades (derecha) -->
         <aside class="properties-panel">
             <div class="panel-header">
-                <h3>⚙️ Propiedades de Animación</h3>
+                <h3>⚙️ Propiedades</h3>
             </div>
             <div class="panel-content">
                 <div class="property-group">
-                    <label class="property-label">Duración (segundos)</label>
-                    <input type="range" id="durationSlider" min="0.5" max="5" step="0.1" value="2" class="property-slider">
-                    <span class="property-value" id="durationValue">2.0s</span>
+                    <label class="property-label">Duración</label>
+                    <input type="range" id="animDurationInput" min="0.5" max="5" step="0.1" value="2"
+                        class="property-slider">
                 </div>
-                
+
                 <div class="property-group">
-                    <label class="property-label">Retraso (segundos)</label>
-                    <input type="range" id="delaySlider" min="0" max="2" step="0.1" value="0" class="property-slider">
-                    <span class="property-value" id="delayValue">0.0s</span>
+                    <label class="property-label">Retraso</label>
+                    <input type="range" id="animDelayInput" min="0" max="2" step="0.1" value="0"
+                        class="property-slider">
                 </div>
-                
+
                 <div class="property-group">
                     <label class="property-label">Iteraciones</label>
-                    <select id="iterationSelect" class="property-select">
+                    <select id="animIterationInput" class="property-select">
                         <option value="1">1 vez</option>
-                        <option value="2">2 veces</option>
-                        <option value="3">3 veces</option>
                         <option value="infinite">Infinito</option>
                     </select>
                 </div>
-                
+
                 <div class="property-group">
                     <label class="property-label">Easing</label>
-                    <select id="easingSelect" class="property-select">
+                    <select id="animTimingInput" class="property-select">
                         <option value="ease">Ease</option>
-                        <option value="ease-in">Ease In</option>
-                        <option value="ease-out">Ease Out</option>
-                        <option value="ease-in-out">Ease In Out</option>
                         <option value="linear">Linear</option>
-                        <option value="cubic-bezier(0.68, -0.55, 0.265, 1.55)">Elastic</option>
-                        <option value="cubic-bezier(0.34, 1.56, 0.64, 1)">Bounce</option>
+                        <option value="ease-in-out">Ease In Out</option>
                     </select>
                 </div>
-                
+
                 <div class="property-group">
                     <label class="property-label">Escala</label>
-                    <input type="range" id="scaleSlider" min="0.5" max="2" step="0.1" value="1" class="property-slider">
-                    <span class="property-value" id="scaleValue">1.0x</span>
+                    <input type="range" id="scaleInput" min="0.5" max="2" step="0.1" value="1" class="property-slider">
+                    <span class="property-value" id="scaleValue">1</span>
                 </div>
-                
+
                 <div class="property-group">
-                    <label class="property-label">Rotación (grados)</label>
-                    <input type="range" id="rotationSlider" min="0" max="360" step="5" value="0" class="property-slider">
+                    <label class="property-label">Rotación</label>
+                    <input type="range" id="rotationInput" min="0" max="360" step="5" value="0" class="property-slider">
                     <span class="property-value" id="rotationValue">0°</span>
                 </div>
-                
+
                 <div class="property-group">
                     <label class="property-label">Opacidad</label>
-                    <input type="range" id="opacitySlider" min="0" max="1" step="0.1" value="1" class="property-slider">
-                    <span class="property-value" id="opacityValue">100%</span>
+                    <input type="range" id="opacityInput" min="0" max="1" step="0.1" value="1" class="property-slider">
+                    <span class="property-value" id="opacityValue">1</span>
                 </div>
-                
-                <div class="property-group">
-                    <label class="property-label">Color de Fondo</label>
-                    <input type="color" id="bgColorPicker" value="#1a1a2e" class="property-color">
-                </div>
-                
+
                 <div class="property-actions">
-                    <button id="applyPropertiesBtn" class="btn property-btn">Aplicar Propiedades</button>
-                    <button id="resetPropertiesBtn" class="btn property-btn secondary">Resetear</button>
+                    <button id="applyPropsBtn" class="btn property-btn">Aplicar</button>
+                    <button id="resetPropsBtn" class="btn property-btn secondary">Resetear</button>
                 </div>
             </div>
         </aside>
     </div>
-    
-    <!-- Modal para carga de imagen -->
-    <div id="imageLoadModal" class="modal" style="display: none;">
+
+    <!-- Modals -->
+    <div id="imageLoaderModal" class="modal" style="display: none;">
         <div class="modal-content">
-            <div class="modal-header">
-                <h2>📁 Cargar Imagen</h2>
-                <button class="modal-close" id="closeImageModal">&times;</button>
+            <h2>Cargar Imagen</h2>
+            <div id="uploadArea" class="upload-area">
+                <p>Arrastra una imagen aquí o haz clic para seleccionar</p>
+                <input type="file" id="fileInput" accept="image/*" style="display: none;">
             </div>
-            <div class="modal-body">
-                <div class="upload-area" id="uploadArea">
-                    <input type="file" id="imageFileInput" accept="image/*,.svg" style="display: none;">
-                    <div class="upload-placeholder">
-                        <span class="upload-icon">📤</span>
-                        <p>Arrastra una imagen aquí o haz clic para seleccionar</p>
-                        <p class="upload-hint">Formatos: PNG, JPG, SVG</p>
-                    </div>
-                </div>
-                <div class="image-preview" id="imagePreview" style="display: none;">
-                    <img id="previewImage" alt="Preview">
-                    <div class="preview-actions">
-                        <button id="confirmImageBtn" class="btn">Confirmar</button>
-                        <button id="cancelImageBtn" class="btn secondary">Cancelar</button>
-                    </div>
-                </div>
+            <div id="imagePreview" style="display: none;">
+                <img id="previewImage" src="" alt="Preview" style="max-width: 100%; max-height: 300px;">
+            </div>
+            <div class="modal-actions">
+                <button id="processImageBtn" class="btn">Procesar Imagen</button>
+                <button class="btn secondary"
+                    onclick="document.getElementById('imageLoaderModal').style.display='none'">Cancelar</button>
             </div>
         </div>
     </div>
-    
-    <!-- Modal para exportación -->
-    <div id="exportModal" class="modal" style="display: none;">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>🎥 Exportar Animación</h2>
-                <button class="modal-close" id="closeExportModal">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div class="export-options">
-                    <div class="export-option">
-                        <label>
-                            <input type="radio" name="exportType" value="video" checked>
-                            <span>Video (MP4)</span>
-                        </label>
-                    </div>
-                    <div class="export-option">
-                        <label>
-                            <input type="radio" name="exportType" value="gif">
-                            <span>GIF Animado</span>
-                        </label>
-                    </div>
-                    <div class="export-option">
-                        <label>
-                            <input type="radio" name="exportType" value="png">
-                            <span>Secuencia PNG</span>
-                        </label>
-                    </div>
-                </div>
-                <div class="export-settings">
-                    <div class="property-group">
-                        <label class="property-label">Calidad</label>
-                        <select id="qualitySelect" class="property-select">
-                            <option value="high">Alta (1080p)</option>
-                            <option value="medium" selected>Media (720p)</option>
-                            <option value="low">Baja (480p)</option>
-                        </select>
-                    </div>
-                    <div class="property-group">
-                        <label class="property-label">FPS</label>
-                        <select id="fpsSelect" class="property-select">
-                            <option value="60">60 FPS</option>
-                            <option value="30" selected>30 FPS</option>
-                            <option value="24">24 FPS</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="export-actions">
-                    <button id="startExportBtn" class="btn">🚀 Iniciar Exportación</button>
-                    <div id="exportProgress" class="export-progress" style="display: none;">
-                        <div class="progress-bar">
-                            <div class="progress-fill" id="progressFill"></div>
-                        </div>
-                        <span class="progress-text" id="progressText">0%</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <!-- Modal para crear logo desde texto -->
+
     <div id="textLogoModal" class="modal" style="display: none;">
         <div class="modal-content">
-            <div class="modal-header">
-                <h2>✏️ Crear Logo desde Texto</h2>
-                <button class="modal-close" id="closeTextLogoModal">&times;</button>
+            <h2>Crear Logo de Texto</h2>
+            <div class="form-group">
+                <label>Texto</label>
+                <input type="text" id="logoTextInput" value="Tu Texto">
             </div>
-            <div class="modal-body">
-                <div class="text-logo-form">
-                    <div class="property-group">
-                        <label class="property-label">Texto del Logo</label>
-                        <input type="text" id="logoTextInput" placeholder="Escribe tu texto aquí..." class="text-input" maxlength="50">
-                    </div>
-                    
-                    <div class="property-group">
-                        <label class="property-label">Fuente</label>
-                        <select id="fontFamilySelect" class="property-select">
-                            <option value="Arial, sans-serif">Arial</option>
-                            <option value="'Times New Roman', serif">Times New Roman</option>
-                            <option value="'Courier New', monospace">Courier New</option>
-                            <option value="'Georgia', serif">Georgia</option>
-                            <option value="'Verdana', sans-serif">Verdana</option>
-                            <option value="'Impact', sans-serif">Impact</option>
-                            <option value="'Comic Sans MS', cursive">Comic Sans MS</option>
-                            <option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>
-                        </select>
-                    </div>
-                    
-                    <div class="property-group">
-                        <label class="property-label">Tamaño de Fuente</label>
-                        <input type="range" id="fontSizeSlider" min="20" max="200" step="5" value="80" class="property-slider">
-                        <span class="property-value" id="fontSizeValue">80px</span>
-                    </div>
-                    
-                    <div class="property-group">
-                        <label class="property-label">Peso de Fuente</label>
-                        <select id="fontWeightSelect" class="property-select">
-                            <option value="300">Ligera (300)</option>
-                            <option value="400" selected>Normal (400)</option>
-                            <option value="600">Semi-Bold (600)</option>
-                            <option value="700">Bold (700)</option>
-                            <option value="900">Extra Bold (900)</option>
-                        </select>
-                    </div>
-                    
-                    <div class="property-group">
-                        <label class="property-label">Color del Texto</label>
-                        <input type="color" id="textColorPicker" value="#ffffff" class="property-color">
-                    </div>
-                    
-                    <div class="property-group">
-                        <label class="property-label">Color de Borde (Stroke)</label>
-                        <input type="color" id="strokeColorPicker" value="#00d4ff" class="property-color">
-                    </div>
-                    
-                    <div class="property-group">
-                        <label class="property-label">Grosor de Borde</label>
-                        <input type="range" id="strokeWidthSlider" min="0" max="10" step="0.5" value="2" class="property-slider">
-                        <span class="property-value" id="strokeWidthValue">2px</span>
-                    </div>
-                    
-                    <div class="property-group">
-                        <label class="property-label">Espaciado entre Letras</label>
-                        <input type="range" id="letterSpacingSlider" min="-5" max="20" step="1" value="0" class="property-slider">
-                        <span class="property-value" id="letterSpacingValue">0px</span>
-                    </div>
-                    
-                    <div class="text-logo-preview">
-                        <h4>Vista Previa</h4>
-                        <div id="textLogoPreview" class="preview-container">
-                            <svg id="previewSVG" width="400" height="200" xmlns="http://www.w3.org/2000/svg">
-                                <text id="previewText" x="200" y="100" text-anchor="middle" dominant-baseline="middle" fill="#ffffff" stroke="#00d4ff" stroke-width="2" font-family="Arial, sans-serif" font-size="80" font-weight="400">Tu Texto</text>
-                            </svg>
-                        </div>
-                    </div>
-                    
-                    <div class="text-logo-actions">
-                        <button id="generateTextLogoBtn" class="btn">✨ Generar Logo</button>
-                        <button id="cancelTextLogoBtn" class="btn secondary">Cancelar</button>
-                    </div>
-                </div>
+            <div class="form-group">
+                <label>Fuente</label>
+                <select id="fontFamilyInput">
+                    <option value="Arial">Arial</option>
+                    <option value="Verdana">Verdana</option>
+                    <option value="Georgia">Georgia</option>
+                    <option value="Courier New">Courier New</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Color</label>
+                <input type="color" id="textColorInput" value="#ffffff">
+            </div>
+            <div class="modal-actions">
+                <button id="generateTextLogoBtn" class="btn">Generar</button>
+                <button class="btn secondary"
+                    onclick="document.getElementById('textLogoModal').style.display='none'">Cancelar</button>
             </div>
         </div>
     </div>
-    
-    <!-- Canvas oculto para manipulación de imágenes -->
-    <canvas id="imageCanvas" style="display: none;"></canvas>
-    
-    <script src="vectorize.js"></script>
-    <script src="imageEditor.js"></script>
-    <script src="exportManager.js"></script>
-    <script src="projectManager.js"></script>
-    <script src="textLogoGenerator.js"></script>
-    <script src="characterRecognizer.js"></script>
-    <script src="appController.js"></script>
-    <script src="script.js"></script>
-</body>
-</html>
 
+    <div id="exportModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Exportar Animación</h2>
+            <div class="form-group">
+                <label><input type="radio" name="exportFormat" value="webm" checked> Video (WebM)</label>
+                <label><input type="radio" name="exportFormat" value="gif"> GIF</label>
+                <label><input type="radio" name="exportFormat" value="png"> Secuencia PNG</label>
+            </div>
+            <div id="exportProgress" style="display: none;">
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <span id="progressText">0%</span>
+            </div>
+            <div class="modal-actions">
+                <button id="startExportBtn" class="btn">Iniciar Exportación</button>
+                <button class="btn secondary"
+                    onclick="document.getElementById('exportModal').style.display='none'">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="src/js/main.js"></script>
+</body>
+
+</html>

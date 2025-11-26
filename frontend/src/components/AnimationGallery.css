@@ -145,6 +145,104 @@
     border-color: rgba(0, 212, 255, 0.5);
 }
 
+.anim-card.selected {
+    background: rgba(0, 212, 255, 0.25);
+    border-color: rgba(0, 212, 255, 0.7);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+}
+
+/* Estilos para animación premium VideoBolt */
+.anim-card[data-animation="videobolt"] {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(255, 140, 0, 0.15) 100%);
+    border: 2px solid rgba(255, 215, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.anim-card[data-animation="videobolt"]::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255, 215, 0, 0.1) 50%,
+        transparent 70%
+    );
+    animation: shimmer-premium 3s infinite;
+}
+
+@keyframes shimmer-premium {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.anim-card[data-animation="videobolt"]:hover {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.25) 0%, rgba(255, 140, 0, 0.25) 100%);
+    border-color: rgba(255, 215, 0, 0.6);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    transform: translateY(-3px) scale(1.02);
+}
+
+.anim-card[data-animation="videobolt"].selected {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.3) 0%, rgba(255, 140, 0, 0.3) 100%);
+    border-color: rgba(255, 215, 0, 0.8);
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+}
+
+/* Estilos para animación VideoBolt Pro */
+.anim-card[data-animation="videobolt2"] {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.15) 0%, rgba(0, 150, 255, 0.15) 100%);
+    border: 2px solid rgba(0, 212, 255, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.anim-card[data-animation="videobolt2"]::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(0, 212, 255, 0.1) 50%,
+        transparent 70%
+    );
+    animation: shimmer-pro 3s infinite;
+}
+
+@keyframes shimmer-pro {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.anim-card[data-animation="videobolt2"]:hover {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.25) 0%, rgba(0, 150, 255, 0.25) 100%);
+    border-color: rgba(0, 212, 255, 0.6);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+    transform: translateY(-3px) scale(1.02);
+}
+
+.anim-card[data-animation="videobolt2"].selected {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.3) 0%, rgba(0, 150, 255, 0.3) 100%);
+    border-color: rgba(0, 212, 255, 0.8);
+    box-shadow: 0 0 25px rgba(0, 212, 255, 0.5);
+}
+
 .anim-icon {
     font-size: 28px;
     margin-bottom: 2px;
@@ -168,5 +266,21 @@
     line-height: 1.1;
     -webkit-line-clamp: 1;
     width: 100%;
+}
+
+.premium-badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+    color: #000;
+    font-size: 8px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    z-index: 1;
 }
 

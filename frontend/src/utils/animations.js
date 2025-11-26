@@ -8,17 +8,58 @@
  * Permite crear animaciones directamente en JavaScript
  */
 export const createWebAnimation = (element, keyframes, options = {}) => {
-  if (!element) return null;
+  if (!element) {
+    console.warn('createWebAnimation: elemento no válido')
+    return null
+  }
+  
+  // Verificar que el elemento esté en el DOM
+  if (!element.isConnected) {
+    console.warn('createWebAnimation: elemento no está en el DOM')
+    return null
+  }
   
   const defaultOptions = {
     duration: 1000,
     iterations: 1,
     easing: 'ease',
-    fill: 'forwards',
+    fill: 'both', // Cambiar a 'both' para mantener estado inicial y final
     ...options
   };
   
-  return element.animate(keyframes, defaultOptions);
+  try {
+    // Verificar que el navegador soporte Web Animations API
+    if (!element.animate) {
+      console.error('Web Animations API no está soportada en este navegador')
+      return null
+    }
+    
+    const animation = element.animate(keyframes, defaultOptions)
+    
+    if (!animation) {
+      console.error('No se pudo crear la animación')
+      return null
+    }
+    
+    console.log('✅ Animación creada exitosamente:', {
+      element,
+      keyframesCount: keyframes.length,
+      options: defaultOptions,
+      animationState: animation.playState,
+      animation
+    })
+    
+    // Asegurar que la animación se reproduzca
+    if (animation.playState === 'idle') {
+      animation.play()
+    }
+    
+    return animation
+  } catch (error) {
+    console.error('❌ Error creando animación:', error)
+    console.error('Stack:', error.stack)
+    return null
+  }
 };
 
 /**
